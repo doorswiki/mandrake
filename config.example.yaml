@@ -1,7 +1,7 @@
 # Mandrake config template - copy to config.yaml and edit
 # Secrets (API keys etc.) belong in .env; use ${ENV_VAR} placeholders here.
 
-# Target X accounts (no @; one or more; `handle: "name"` still works for a single account)
+# Target Twitter accounts (no @; one or more; `handle: "name"` still works for a single account)
 target:
   handles:
     - "doorswiki"
@@ -12,7 +12,7 @@ target:
 twitter:
   # Fallback order: nitter (RSS, no login) -> x_ssr (server-rendered page, no login) -> fxtwitter (single tweet)
   backend_order: ["nitter", "x_ssr", "fxtwitter"]
-  proxy: ""                     # use e.g. http://127.0.0.1:7890 if X is unstable (SOCKS is not supported in the JS build)
+  proxy: ""                     # use e.g. http://127.0.0.1:7890 if Twitter is unstable (SOCKS is not supported in the JS build)
   page_size: 20                 # max tweets fetched per round
   nitter_base_url: "https://nitter.netbub.com"  # Nitter instance used by the nitter backend
 

@@ -1,7 +1,7 @@
 {
   "name": "mandrake",
   "version": "0.4.0",
-  "description": "Syncs X (Twitter) posts to a Discord bot",
+  "description": "Syncs Twitter posts to a Discord bot",
   "type": "module",
   "main": "main.js",
   "bin": {

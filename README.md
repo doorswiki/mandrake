@@ -2,22 +2,22 @@
 
 # Mandrake
 
-**Forward posts from X accounts to a Discord channel**
+**Forward posts from Twitter accounts to a Discord channel**
 
 [![License](https://img.shields.io/badge/License-CC%20BY--SA%204.0-B96C00?style=flat-square)](LICENSE)
 [![Node](https://img.shields.io/badge/Node-22.13%2B-2F1B15?style=flat-square)](#requirements)
 
 </div>
 
-Mandrake checks one or more X accounts on a schedule and sends new posts to a Discord channel. It can attach post media, filters posts according to your rules, and stores delivery state in SQLite so it can avoid duplicates and retry failures. Each account is tracked independently, so new posts from any followed account are forwarded; each account's history starts from its first check (no backfill).
+Mandrake checks one or more Twitter accounts on a schedule and sends new posts to a Discord channel. It can attach post media, filters posts according to your rules, and stores delivery state in SQLite so it can avoid duplicates and retry failures. Each account is tracked independently, so new posts from any followed account are forwarded; each account's history starts from its first check (no backfill).
 
-It does not translate posts and does not use the paid X API. X fetching uses unofficial/public sources (Nitter RSS, X server-rendered pages, and FxTwitter), which can change or become unavailable.
+It does not translate posts and does not use the paid Twitter API. Twitter fetching uses unofficial/public sources (Nitter RSS, Twitter server-rendered pages, and FxTwitter), which can change or become unavailable.
 
 ## Requirements
 
 - Node.js **22.13 or newer** and npm
 - A Discord bot added to the server and allowed to post in the destination channel
-- Outbound internet access to Discord and at least one configured X-fetching backend
+- Outbound internet access to Discord and at least one configured Twitter-fetching backend
 
 ## Set up and run
 
@@ -65,11 +65,11 @@ The main settings to review are:
 
 | Setting | What to change |
 | --- | --- |
-| `target.handles` | X accounts to follow, without `@`; one or more |
+| `target.handles` | Twitter accounts to follow, without `@`; one or more |
 | `target.handle` | Legacy single-account form; used when `target.handles` is not set |
 | `twitter.backend_order` | Fetcher fallback order: `nitter`, `x_ssr`, and `fxtwitter` |
 | `twitter.nitter_base_url` | Nitter instance used when `nitter` is enabled |
-| `twitter.proxy` | Optional HTTP(S) proxy for X fetching if direct access fails |
+| `twitter.proxy` | Optional HTTP(S) proxy for Twitter fetching if direct access fails |
 | `filter.skip_retweets`, `skip_replies`, `skip_quotes` | Set to `true` to ignore those post types |
 | `filter.keyword_blacklist` | Text to exclude; use `re:...` for a regular-expression pattern |
 | `filter.max_images` | Maximum number of images attached to a post |
@@ -123,7 +123,7 @@ Keep the configured `paths.data_dir` on persistent storage. It contains `state.d
 
 ## What gets posted
 
-Each post is sent as a short link to the original post and author. X/Twitter links are rewritten to `fixupx.com` for Discord embeds; downloaded media is attached as regular Discord files. Posts are forwarded as-is, with no translation.
+Each post is sent as a short link to the original post and author. Twitter links are rewritten to `fixupx.com` for Discord embeds; downloaded media is attached as regular Discord files. Posts are forwarded as-is, with no translation.
 
 ## Tests
 

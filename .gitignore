@@ -1,18 +1,14 @@
-# 密钥、凭证与本地配置
+# Secrets and local config
 .env
 .env.*
 !.env.example
 config.yaml
 data/
-cookies/
 *.db
 *.db-wal
 *.db-shm
-*.cookie
-x_cookies.json
-bili_cred.json
 
-# 本地运维脚本、备份和临时产物
+# Local ops scripts, backups and scratch output
 server/
 *.zip
 *.tar.gz
@@ -22,20 +18,12 @@ server/
 *.bak
 tmp*/
 
-# Python
-.venv/
-venv/
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.ruff_cache/
-.coverage
-htmlcov/
-dist/
-build/
+# Node
+node_modules/
+npm-debug.log*
+.npm/
 
-# IDE / 系统
+# IDE / OS
 .idea/
 .vscode/
 .DS_Store
